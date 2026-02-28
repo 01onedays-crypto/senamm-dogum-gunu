@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalbimmm ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  background:black;
+  overflow:hidden;
+  font-family:'Poppins', sans-serif;
+  color:white;
+}
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:0;
+}
+
+/* GİRİŞ EKRANI */
+#login{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  max-width:350px;
+  text-align:center;
+  background:linear-gradient(135deg,#ff9ec4,#ff4d88);
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(255,0,100,0.6);
+  z-index:10;
+}
+#login h2{
+  font-weight:600;
+  font-size:28px;
+  margin:0 0 10px 0;
+  color:white;
+}
+#login p{
+  font-size:16px;
+  color:white;
+  margin:5px 0;
+}
+input{
+  width:100%;
+  padding:12px;
+  border-radius:20px;
+  border:none;
+  margin-top:15px;
+  font-size:18px;
+  text-align:center;
+  box-sizing: border-box;
+}
+button{
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  border-radius:20px;
+  border:none;
+  background:white;
+  color:#ff2e63;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{
+  background:#ffe0eb;
+  color:#ff004c;
+}
+
+/* SÜRPRİZ EKRANI */
+#surprise{
+  display:none;
+  height:100vh;
+  width:100%;
+  position:relative;
+  z-index:1;
+}
+
+/* FOTOĞRAF KONTEYNERİ (3. ÖNERİ: SİNEMATİK DOKUNUŞ) */
+.photo-container{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:85%;
+  max-width:340px;
+  height:420px;
+  overflow:hidden;
+  border-radius:20px;
+  box-shadow:0 0 50px rgba(255,0,100,0.7);
+  z-index:2;
+  background: #000;
+}
+
+/* Kenar Karartma (Vignette) Efekti */
+.photo-container::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle, rgba(0,0,0,0) 30%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.photo-container img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  /* Daha rüyamsı ve sinematik geçiş için 7s süre */
+  animation: fadeZoomRomatic 7s linear forwards;
+}
+
+/* 3. ÖNERİ: Rüyamsı Blur Geçişi */
+@keyframes fadeZoomRomatic{
+  0%{opacity:0; transform:scale(1.3); filter:blur(15px);}
+  15%{opacity:1; transform:scale(1.05); filter:blur(0);}
+  85%{opacity:1; transform:scale(1.02); filter:blur(0);}
+  100%{opacity:0; transform:scale(1); filter:blur(15px);}
+}
+
+/* ÜST VE ALT SABİT MESAJLAR */
+.top-text, .bottom-text{
+  position:absolute;
+  width:100%;
+  text-align:center;
+  font-size:24px;
+  color:white;
+  font-family:'Great Vibes', cursive;
+  font-weight:900;
+  text-shadow: 0 0 10px #ff4d88, 0 0 20px #ff4d88;
+  z-index:4;
+}
+.top-text{top:12%;}
+.bottom-text{bottom:12%;}
+
+#trackName{
+  position:absolute;
+  top:5%;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:'Great Vibes', cursive;
+  font-size:18px;
+  color:white;
+  z-index:5;
+  opacity: 0.8;
+}
+
+.heart{
+  position:absolute;
+  color:#ff4d88;
+  animation:floatHeart linear infinite;
+  pointer-events:none;
+}
+@keyframes floatHeart{
+  0%{transform:translateY(0) scale(0.8); opacity:1;}
+  100%{transform:translateY(-100vh) scale(1.2); opacity:0;}
+}
+
+.canimm{
+  position:absolute;
+  color:#ff4d88;
+  font-size:24px;
+  font-weight:bold;
+  animation:floatLove 2s forwards;
+  pointer-events:none;
+  z-index:6;
+}
+@keyframes floatLove{
+  0%{opacity:1;transform:translateY(0);}
+  100%{opacity:0;transform:translateY(-80px);}
+}
+
+@media(max-width:400px){
+  .photo-container{height:300px;}
+  .top-text, .bottom-text{font-size:22px;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div id="login">
+  <h2>Hayatım Şifre Çok Kolay Bak Altta İpucu Var 💖</h2>
+  <p>Şifreyi gir</p>
+  <input type="password" id="password" placeholder="Şifre">
+  <button onclick="checkPassword()">Giriş Yap</button>
+  <p style="font-size:14px;margin-top:10px;">İpucu: Hikayemizin Başladığı Tarih 💌</p>
+</div>
+
+<div id="surprise">
+  <div class="top-text">İyi ki Doğdun Senammm</div>
+  <div class="photo-container" id="photoContainer"></div>
+  <div class="bottom-text">En Güzel Hikayem</div>
+  <div id="trackName">Senamm İyikimmm</div>
+</div>
+
+<audio id="music" loop>
+  <source src="muzik.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkPassword(){
+  if(document.getElementById("password").value==="11.08.2025"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("surprise").style.display="block";
+    music.play();
+    createHearts();
+    createFlyingHearts();
+  }else{
+    alert("Şifre yanlış 😢");
+  }
+}
+
+// FOTOĞRAF AYARLARI (4 DAKİKA / 83 FOTOĞRAF)
+const photos = [];
+for(let i=1; i<=83; i++){
+  photos.push("foto" + i + ".jpg");
+}
+
+const containerPhoto = document.getElementById("photoContainer");
+const toplamSureSaniye = 240; 
+const herFotoIcinGecikme = toplamSureSaniye / 83; 
+
+photos.forEach((src, index) => {
+  let img = document.createElement("img");
+  img.src = src;
+  // Her fotoğraf arası ~2.89 saniye fark var
+  img.style.animationDelay = (index * herFotoIcinGecikme) + "s";
+  containerPhoto.appendChild(img);
+});
+
+const music = document.getElementById("music");
+
+function createHearts(){
+  setInterval(function(){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.top = Math.random()*100+"vh";
+    heart.style.fontSize = (15+Math.random()*15)+"px";
+    heart.style.animationDuration = (4+Math.random()*4)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+  },400);
+}
+
+function createFlyingHearts(){
+  setInterval(function(){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.top = "100vh";
+    heart.style.fontSize = (12+Math.random()*20)+"px";
+    heart.style.animationDuration = (6+Math.random()*6)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),12000);
+  },600);
+}
+
+document.addEventListener("click",function(e){
+  if(document.getElementById("surprise").style.display==="block"){
+    let love = document.createElement("div");
+    love.className = "canimm";
+    love.innerHTML = "Canımm Eşim ❤️";
+    love.style.left = e.clientX+"px";
+    love.style.top = e.clientY+"px";
+    document.body.appendChild(love);
+    setTimeout(()=>love.remove(),2000);
+  }
+});
+
+// Yıldız Arkaplanı
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let stars = [];
+for(let i=0; i<150; i++){
+  stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, radius:Math.random()*1.5, alpha:Math.random()});
+}
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(star=>{
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.radius, 0, Math.PI*2);
+    ctx.fillStyle = "rgba(255,255,255,"+star.alpha+")";
+    ctx.fill();
+    star.alpha += (Math.random()-0.5)*0.02;
+    if(star.alpha<0) star.alpha=0;
+    if(star.alpha>1) star.alpha=1;
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+window.onresize = function(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+};
+</script>
+
+</body>
+</html>
